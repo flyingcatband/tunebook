@@ -53,6 +53,25 @@
 				elem.setAttribute('font-family', fontStr);
 			});
 		}
+		if (svg && showTransposition && $tuneOffset !== 0) {
+			const titleEl = svg.querySelector('text[data-name="title"]');
+			if (titleEl) {
+				const subtitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+				subtitle.setAttribute('stroke', 'none');
+				subtitle.setAttribute('font-size', `${fontSize + 2}`);
+				subtitle.setAttribute('font-style', 'normal');
+				subtitle.setAttribute('font-family', fontFamily ?? 'sans-serif');
+				subtitle.setAttribute('font-weight', 'normal');
+				subtitle.setAttribute('text-decoration', 'none');
+				subtitle.setAttribute('text-anchor', 'middle');
+				subtitle.setAttribute('x', titleEl.getAttribute('x')!);
+				const titleY = parseFloat(titleEl.getAttribute('y')!);
+				subtitle.setAttribute('y', `${titleY + titleSize * 0.9}`);
+				subtitle.setAttribute('fill', 'currentColor');
+				subtitle.textContent = transpose_summary;
+				titleEl.parentElement!.insertBefore(subtitle, titleEl.nextSibling);
+			}
+		}
 	}
 
 	// Normalize repeats to start at the beginning of a line rather than the end of the previous line
@@ -72,35 +91,34 @@
 		`Transposed ${$tuneOffset > 0 ? '+' : ''}${$tuneOffset} ${transposeName}`.trim()
 	);
 	let moreAmendedAbc = $derived(
-		showTransposition && $tuneOffset !== 0
-			? amendedAbc.replace(
-					/\n(T:[^\n]*)\n/,
-					(match, mainTitle) => `\n${mainTitle}\nT: ${transpose_summary}\n`
-				)
-			: amendedAbc
+		'%%topspace 0\n%%titlespace 0\n%%subtitlespace 0\n%%composerspace 0\n%%musicspace 0\n%%textspace 0\n' +
+			amendedAbc
 	);
 
 	function renderAbcWithFormatting(targetElement: Selector) {
+		let format = fontFamily
+			? {
+					titlefont: `${fontFamily} Bold ${titleSize}`,
+					subtitlefont: `${fontFamily} ${fontSize}`,
+					composerfont: `${fontFamily} ${fontSize}`,
+					historyfont: `${fontFamily} ${fontSize}`,
+					partsfont: `${fontFamily} ${fontSize}`,
+					tempofont: `${fontFamily} ${fontSize}`,
+					infofont: `${fontFamily} ${fontSize}`,
+					gchordfont: `${fontFamily} ${fontSize}`,
+					annotationfont: `${fontFamily} ${fontSize}`,
+					textfont: `${fontFamily} ${fontSize}`,
+					vocalfont: `${fontFamily} ${fontSize}`,
+					wordsfont: `${fontFamily} ${fontSize}`
+				}
+			: {};
+
 		return renderAbc(targetElement, moreAmendedAbc, {
-			format: fontFamily
-				? {
-						titlefont: `${fontFamily} Bold ${titleSize}`,
-						subtitlefont: `${fontFamily} ${fontSize}`,
-						composerfont: `${fontFamily} ${fontSize}`,
-						historyfont: `${fontFamily} ${fontSize}`,
-						partsfont: `${fontFamily} ${fontSize}`,
-						tempofont: `${fontFamily} ${fontSize}`,
-						infofont: `${fontFamily} ${fontSize}`,
-						gchordfont: `${fontFamily} ${fontSize}`,
-						annotationfont: `${fontFamily} ${fontSize}`,
-						textfont: `${fontFamily} ${fontSize}`,
-						vocalfont: `${fontFamily} ${fontSize}`,
-						wordsfont: `${fontFamily} ${fontSize}`
-					}
-				: {},
+			format,
 			visualTranspose: globalTransposition + $tuneOffset,
 			selectTypes: false,
 			responsive: 'resize',
+			expandToWidest: true,
 			// This makes typescript happy that staffwidth is not undefined
 			// If staffwidth is defined, add it as a property, else splat {} to avoid adding staffwidth
 			...((staffwidth && { staffwidth }) || {})

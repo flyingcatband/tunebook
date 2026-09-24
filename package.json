@@ -1,6 +1,6 @@
 {
 	"name": "@flyingcatband/tunebook",
-	"version": "0.15.0",
+	"version": "0.15.1",
 	"license": "MIT",
 	"repository": {
 		"url": "https://github.com/flyingcatband/tunebook"
@@ -67,7 +67,7 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"abcjs": "^6.4.4",
+		"abcjs": "^6.7.1",
 		"drab": "7.0.3",
 		"esm-env": "^1.2.2",
 		"slugify": "^1.6.6",
