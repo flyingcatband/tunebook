@@ -10,6 +10,6 @@
 		"@flyingcatband/tunebook": "file:../..",
 		"astro": "7.5.3",
 		"svelte": "5.63.0",
-		"typescript": "5.9.3"
+		"typescript": "6.0.3"
 	}
 }

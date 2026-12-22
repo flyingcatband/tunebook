@@ -1,10 +1,9 @@
-import { json } from '@sveltejs/kit';
-import { addNextPreviousSlugs, generateFolderFromLatex } from '$lib/server/folderGeneration.js';
+import { addNextPreviousSlugs, generateFolderFromLatex } from '#lib/server/folderGeneration.js';
 
 export const prerender = true;
 
 export function GET(): Promise<Response> {
-	return generateFolder().then(json);
+	return generateFolder().then((folder) => Response.json(folder));
 }
 
 async function generateFolder() {

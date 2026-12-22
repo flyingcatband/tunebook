@@ -1,7 +1,7 @@
 import { readFile } from 'fs/promises';
 import path from 'path';
 import slugify from 'slugify';
-import type { Folder, Section, Set, NextPreviousSlugs } from '$lib/types/index.js';
+import type { Folder, Section, Set, NextPreviousSlugs } from '#lib/types/index.js';
 
 export async function generateFolderFromLatex(
 	folderName: string,

@@ -10,7 +10,7 @@ importers:
     dependencies:
       '@astrojs/svelte':
         specifier: 9.1.7
-        version: 9.1.7(astro@7.5.3(yaml@2.9.1))(svelte@5.63.0)(typescript@5.9.3)(yaml@2.9.1)
+        version: 9.1.7(astro@7.5.3(yaml@2.9.1))(svelte@5.63.0)(typescript@6.0.3)(yaml@2.9.1)
       '@flyingcatband/tunebook':
         specifier: file:../..
         version: file:../..(svelte@5.63.0)
@@ -21,8 +21,8 @@ importers:
         specifier: 5.63.0
         version: 5.63.0
       typescript:
-        specifier: 5.9.3
-        version: 5.9.3
+        specifier: 6.0.3
+        version: 6.0.3
 
 packages:
 
@@ -1153,8 +1153,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
     hasBin: true
 
@@ -1427,15 +1427,15 @@ snapshots:
     transitivePeerDependencies:
       - vite
 
-  '@astrojs/svelte@9.1.7(astro@7.5.3(yaml@2.9.1))(svelte@5.63.0)(typescript@5.9.3)(yaml@2.9.1)':
+  '@astrojs/svelte@9.1.7(astro@7.5.3(yaml@2.9.1))(svelte@5.63.0)(typescript@6.0.3)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.1
       '@astrojs/svelte-renderer': 0.1.3(svelte@5.63.0)(vite@8.4.5(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte': 7.4.0(svelte@5.63.0)(vite@8.4.5(yaml@2.9.1))
       astro: 7.5.3(yaml@2.9.1)
       svelte: 5.63.0
-      svelte2tsx: 0.7.68(svelte@5.63.0)(typescript@5.9.3)
-      typescript: 5.9.3
+      svelte2tsx: 0.7.68(svelte@5.63.0)(typescript@6.0.3)
+      typescript: 6.0.3
       vite: 8.4.5(yaml@2.9.1)
     transitivePeerDependencies:
       - '@types/node'
@@ -2457,12 +2457,12 @@ snapshots:
       character-entities-html4: 2.1.0
       character-entities-legacy: 3.0.0
 
-  svelte2tsx@0.7.68(svelte@5.63.0)(typescript@5.9.3):
+  svelte2tsx@0.7.68(svelte@5.63.0)(typescript@6.0.3):
     dependencies:
       dedent-js: 1.0.1
       scule: 1.3.0
       svelte: 5.63.0
-      typescript: 5.9.3
+      typescript: 6.0.3
 
   svelte@5.63.0:
     dependencies:
@@ -2513,7 +2513,7 @@ snapshots:
   tslib@2.9.1:
     optional: true
 
-  typescript@5.9.3: {}
+  typescript@6.0.3: {}
 
   ufo@1.6.4: {}
 

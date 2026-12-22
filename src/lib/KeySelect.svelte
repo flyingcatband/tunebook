@@ -92,16 +92,18 @@
 
 <select bind:value={$transposition} aria-label="Transpose {tuneSlug}">
 	{#if $transposition > 12}
-		<option value={$transposition} selected
-			>{keyNameFor($transposition)} {displayTransposition($transposition)}</option
-		>
+		<option value={$transposition} selected>
+			{keyNameFor($transposition)}
+			{displayTransposition($transposition)}
+		</option>
 	{/if}
 	{#each availableKeys.reverse() as [key, transposition]}
 		<option value={transposition}>{key} {displayTransposition(transposition)}</option>
 	{/each}
 	{#if $transposition <= -12}
-		<option value={$transposition} selected
-			>{keyNameFor($transposition)} {displayTransposition($transposition)}</option
-		>
+		<option value={$transposition} selected>
+			{keyNameFor($transposition)}
+			{displayTransposition($transposition)}
+		</option>
 	{/if}
 </select>

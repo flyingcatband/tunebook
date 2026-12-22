@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { keyedLocalStorage } from '$lib';
-	import FilterableSetsGrid from '$lib/FilterableSetsGrid.svelte';
-	import GlobalTranspositionButtons from '$lib/GlobalTranspositionButtons.svelte';
-	import type { Set } from '$lib/types/index.js';
+	import { keyedLocalStorage } from '#lib';
+	import FilterableSetsGrid from '#lib/FilterableSetsGrid.svelte';
+	import GlobalTranspositionButtons from '#lib/GlobalTranspositionButtons.svelte';
+	import type { Set } from '#lib/types/index.js';
 
 	let { data } = $props();
 	let coreTunesOnly = keyedLocalStorage('coreTunesOnly', false);
@@ -50,9 +50,9 @@
 </p>
 
 <p>
-	The set previews shown above can have their width configured by setting the CSS custom property <code
-		>--set-preview-width</code
-	>.
+	The set previews shown above can have their width configured by setting the CSS custom property <code>
+		--set-preview-width
+	</code>.
 </p>
 
 <style>

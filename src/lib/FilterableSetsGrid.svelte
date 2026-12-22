@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FilterSets from '$lib/FilterSets.svelte';
-	import SetPreview from '$lib/SetPreview.svelte';
+	import FilterSets from '#lib/FilterSets.svelte';
+	import SetPreview from '#lib/SetPreview.svelte';
 	import type { Snippet } from 'svelte';
 	import type { Folder, Section, Set } from './types/index.js';
 
