@@ -1,3 +1,4 @@
+import abcjs from 'abcjs';
 import { readFile } from 'fs/promises';
 import path from 'path';
 import slugify from 'slugify';
@@ -126,6 +127,45 @@ export async function generateFolderFromMultiSetAbcFile(
 ): Promise<Folder> {
 	const abc = (await readFile(abcPath)).toString();
 	return generateFolderFromMultiSetAbcString(folderName, abc);
+}
+
+/**
+ * Generate a folder from an ABC file of individual tunes, such as one exported from a tune
+ * database. Each tune becomes a set of its own, named after the tune, in a single section
+ * called "Tunes".
+ *
+ * As in the ABC standard, a tune ends at the first blank line. Fields before the first `X:` are
+ * ignored, so each tune needs its own `M:`, `L:` and `K:`.
+ *
+ * Throws an error if a tune has no title, or if two tunes have titles with the same slug.
+ */
+export async function generateFolderFromSingleTunesAbcFile(
+	folderName: string,
+	abcPath: string
+): Promise<Folder> {
+	const abc = (await readFile(abcPath)).toString();
+	return generateFolderFromSingleTunesAbcString(folderName, abc);
+}
+
+function generateFolderFromSingleTunesAbcString(folderName: string, abc: string): Folder {
+	// abcjs doesn't recognise blank lines with Windows line endings
+	const { tunes } = new abcjs.TuneBook(abc.replaceAll('\r\n', '\n'));
+	const sets = tunes.map(({ abc, title, id }): Set => {
+		if (!title) {
+			throw new Error(`Tune X:${id} has no title (T: field)`);
+		}
+		const slug = slugify(title, { strict: true });
+		return {
+			name: title,
+			slug,
+			notes: [],
+			content: [{ filename: '', slug, abc }],
+			tags: [...new Set(extractTags(abc))]
+		};
+	});
+	const folder = { name: folderName, content: [{ name: 'Tunes', content: sets }] };
+	assertUniqueSetSlugs(folder);
+	return folder;
 }
 
 function generateFolderFromMultiSetAbcString(
@@ -593,6 +633,64 @@ if (import.meta.vitest) {
 			// Second tune should NOT inherit these fields
 			expect(folder.content[0].content[0].content[1].abc).not.toContain('W:First verse line');
 			expect(folder.content[0].content[0].content[1].abc).not.toContain('w:first note syllables');
+		});
+	});
+
+	describe('generateFolderFromSingleTunesAbcString', () => {
+		const sut = generateFolderFromSingleTunesAbcString;
+		const glenCottage = 'X:2\nT:The Glen Cottage\nK:Em \nBcBA | "Em"G2E2 E3D |';
+
+		it('puts each tune in its own set in a single section', () => {
+			const shenandoah = 'X:1\nT:Shenandoah Falls\nK:A\n"A"e3f edcB | "A"A8 ::\n"D"F4B4 |';
+
+			const folder = sut('Test folder', `${shenandoah} \n\n${glenCottage}\n`);
+
+			const set = (name: string, slug: string, abc: string) => ({
+				name,
+				slug,
+				notes: [],
+				tags: [],
+				content: [{ filename: '', slug, abc: expect.stringContaining(abc) }]
+			});
+			expect(folder).toEqual({
+				name: 'Test folder',
+				content: [
+					{
+						name: 'Tunes',
+						content: [
+							set('Shenandoah Falls', 'Shenandoah-Falls', shenandoah),
+							set('The Glen Cottage', 'The-Glen-Cottage', glenCottage)
+						]
+					}
+				]
+			});
+		});
+
+		it('extracts tags without repeating them', () => {
+			const folder = sut('Test folder', 'X:1\nT:A tune\nG:core\nG:core\nG:new\nK:G\nabc|');
+
+			expect(folder.content[0].content[0].tags).toEqual(['core', 'new']);
+		});
+
+		it('ignores text between tunes in files with Windows line endings', () => {
+			const abc = `X:1\nT:A tune\nK:G\nabc|\n\nSome text\n\n${glenCottage}`;
+
+			const folder = sut('Test folder', abc.replaceAll('\n', '\r\n'));
+
+			expect(folder.content[0].content.map((set) => set.content[0].abc)).toEqual([
+				'X:1\nT:A tune\nK:G\nabc|',
+				glenCottage
+			]);
+		});
+
+		it('throws an error for a tune with no title', () => {
+			expect(() => sut('Test folder', 'X:7\nK:G\nabc|')).toThrow('Tune X:7 has no title');
+		});
+
+		it('throws an error for tunes with the same title', () => {
+			expect(() => sut('Test folder', `${glenCottage}\n\n${glenCottage}`)).toThrow(
+				'both have the slug "The-Glen-Cottage"'
+			);
 		});
 	});
 
