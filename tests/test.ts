@@ -335,6 +335,22 @@ test('transposition summary recognises Bb/Eb', async ({ page }) => {
 	await expect(page.getByText('(for E♭ instruments)')).not.toBeVisible();
 });
 
+test('page turns navigate between sets without a full page load', async ({ page }) => {
+	await page.goto('/');
+	await page.evaluate(() => window.localStorage.setItem('globalNavThruSets', 'true'));
+	await page.goto('/Jigs-1-Severn-Stars');
+	await expect(page.getByText('Seven Stars', { exact: true })).toBeInViewport();
+	await page.evaluate(() => document.documentElement.setAttribute('data-same-document', ''));
+
+	await page.keyboard.press('ArrowRight');
+	await expect(page).toHaveURL('/Jigs-2-Lots-of-jigs');
+	await expect(page.getByText('The Kesh', { exact: true })).toBeInViewport();
+
+	await page.keyboard.press('ArrowLeft');
+	await expect(page).toHaveURL('/Jigs-1-Severn-Stars');
+	await expect(page.locator('html[data-same-document]')).toBeAttached();
+});
+
 test('transposition selection quotes correct keys when globally transposed', async ({ page }) => {
 	await page.goto('/Jigs-1-Severn-Stars');
 	await expect(page.getByText('Upton upon Severn Stick Dance', { exact: true })).toBeInViewport();

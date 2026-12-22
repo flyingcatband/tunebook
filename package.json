@@ -83,13 +83,5 @@
 		"onlyBuiltDependencies": [
 			"esbuild"
 		]
-	},
-	"peerDependencies": {
-		"@sveltejs/kit": "^2.0.0"
-	},
-	"peerDependenciesMeta": {
-		"@sveltejs/kit": {
-			"optional": true
-		}
 	}
 }

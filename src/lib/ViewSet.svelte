@@ -214,15 +214,15 @@
 		currentPage = 0;
 	}
 
-	async function navigateToSet(href: string) {
-		try {
-			// Try to use SvelteKit's goto if available
-			const { goto } = await import('$app/navigation');
-			goto(href);
-		} catch {
-			// Fall back to standard navigation if SvelteKit is not available
-			window.location.href = href;
-		}
+	function navigateToSet(href: string) {
+		// Click a real link so the host's client-side router (SvelteKit, Astro, ...) can
+		// intercept it, without us importing any framework's navigation module
+		const link = document.createElement('a');
+		link.href = href;
+		// eslint-disable-next-line svelte/no-dom-manipulating -- removed again before Svelte can see it
+		pageContainer?.append(link);
+		link.click();
+		link.remove();
 	}
 
 	function nextPage() {
