@@ -30,7 +30,7 @@
 		 * This is additional filtering on top of the filter by section checkboxes
 		 */
 		isSetVisible?: (set: Set) => boolean;
-		/** Whether to show a box for searching by set name or tune title */
+		/** Whether to show a box for searching by set name, tag or tune title */
 		showSearch?: boolean;
 		/** Additional controls to add before the list of sets */
 		children?: Snippet;
@@ -66,7 +66,9 @@
 		if (!isSetVisible(set)) return false;
 		if (!searchTerms.length) return true;
 		const titles = set.content.flatMap((tune) => tune.abc.match(/^T:.*/gm) ?? []);
-		const text = normalise([set.name, ...titles.map((title) => title.slice(2))].join('\n'));
+		const text = normalise(
+			[set.name, ...set.tags, ...titles.map((title) => title.slice(2))].join('\n')
+		);
 		return searchTerms.every((term) => text.includes(term));
 	}
 </script>
