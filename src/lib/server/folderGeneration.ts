@@ -56,12 +56,33 @@ export async function generateFolderFromLatex(
 		}
 	}
 
+	assertUniqueSetSlugs(folder);
 	return folder;
 }
 
+/** Set pages and next/previous links look sets up by slug, so a repeated slug makes a set unreachable */
+function assertUniqueSetSlugs(folder: Folder) {
+	const seen = new Map<string, Set>();
+	for (const set of folder.content.flatMap((section) => section.content)) {
+		const other = seen.get(set.slug);
+		if (other) {
+			throw new Error(
+				`Set slugs must be unique within a tunebook, but "${other.name}" and "${set.name}" both have the slug "${set.slug}". Rename one of them.`
+			);
+		}
+		seen.set(set.slug, set);
+	}
+}
+
+/**
+ * Add the slugs of the next and previous sets to each set, wrapping around at the ends.
+ *
+ * Throws an error if two sets in the folder have the same slug.
+ */
 export function addNextPreviousSlugs<S extends Set>(
 	folder: Folder<S>
 ): Folder<S & NextPreviousSlugs> {
+	assertUniqueSetSlugs(folder);
 	const allSets = folder.content.flatMap((section) => section.content);
 	return {
 		...folder,
@@ -392,6 +413,7 @@ function generateFolderFromMultiSetAbcString(
 		}
 	}
 
+	assertUniqueSetSlugs(folder);
 	return folder;
 }
 
@@ -457,6 +479,12 @@ if (import.meta.vitest) {
 
 	describe('generateFolderFromMultiSetAbcString', () => {
 		const sut = generateFolderFromMultiSetAbcString;
+
+		it('throws an error when two sets have the same slug', () => {
+			const abc = `X:1\nT:Jigs 1 - Same\nT:A tune\nabcdef\nX:2\nT:Jigs 1 - Same\nT:B tune\nabcdef`;
+
+			expect(() => sut('Test folder', abc)).toThrow('both have the slug "Jigs-1-Same"');
+		});
 
 		it('extracts tags from set-level headers', () => {
 			const abc = `X:1\nT:Jigs 1 - Som jigs\nG:Show set\nP:A\nT:A tune\n% ...\nabcdef\nX:2`;
@@ -570,6 +598,19 @@ if (import.meta.vitest) {
 
 	describe('addNextPreviousSlugs', () => {
 		const sut = addNextPreviousSlugs;
+
+		it('throws an error naming the sets when slugs are repeated across sections', () => {
+			const set = (name: string) => ({ name, slug: 'a-set', notes: [], content: [], tags: [] });
+			const folder = {
+				name: 'Test folder',
+				content: [
+					{ name: 'Jigs', content: [set('A set')] },
+					{ name: 'Reels', content: [set('A set!')] }
+				]
+			};
+
+			expect(() => sut(folder)).toThrow('"A set" and "A set!" both have the slug "a-set"');
+		});
 
 		it('adds next and previous slugs to sets', () => {
 			const abc = `X:1\nT:Jigs 1 - Som jigs\nG:Show set\nP:A\nT:A tune\n% ...\nabcdef\nX:2\nT: Jigs 2 - test\nP:A\nT:Another tune\n% ...\nabcdef\nX:3\nT: Jigs 3 - mor choon\nP:A\nT:Yet another tune\n% ...\nabcdef`;

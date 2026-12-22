@@ -21,6 +21,8 @@ The `addNextPreviousSlugs` function automatically:
 - Links sets sequentially across section boundaries
 - Wraps around (first set's previous → last set, last set's next → first set)
 
+Every set in the folder must have a unique `slug`, since links and pages look sets up by it. `addNextPreviousSlugs` and the `generateFolderFrom…` functions throw an error naming the sets if two of them share a slug.
+
 ### 2. ViewSet Component Props
 
 Pass the `nextSetHref` and `previousSetHref` props to the `<ViewSet>` component.

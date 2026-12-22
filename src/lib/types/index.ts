@@ -10,6 +10,7 @@ export interface Section<S extends Set<Tune> = Set<Tune>> {
 
 export interface Set<T extends Tune = Tune> {
 	name?: string;
+	/** Identifies the set in URLs, so it must be unique within the folder */
 	slug: string;
 	notes: string[];
 	content: T[];
