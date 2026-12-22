@@ -30,6 +30,8 @@
 		 * This is additional filtering on top of the filter by section checkboxes
 		 */
 		isSetVisible?: (set: Set) => boolean;
+		/** Whether to show a box for searching by set name, tag or tune title */
+		showSearch?: boolean;
 		/** Additional controls to add before the list of sets */
 		children?: Snippet;
 	}
@@ -44,17 +46,48 @@
 		hideSectionNames = false,
 		basePath = undefined,
 		isSetVisible = () => true,
+		showSearch = false,
 		children: myChildren = undefined
 	}: Props = $props();
+
+	let search = $state('');
+	let searchTerms = $derived(normalise(search).split(' ').filter(Boolean));
+
+	/** Ignore case, accents and punctuation, so "cooleys" finds "Cooley's" */
+	function normalise(text: string): string {
+		return text
+			.normalize('NFD')
+			.replace(/[\p{M}'‘’]/gu, '')
+			.replace(/[^\p{L}\p{N}]+/gu, ' ')
+			.toLowerCase();
+	}
+
+	function isShown(set: Set): boolean {
+		if (!isSetVisible(set)) return false;
+		if (!searchTerms.length) return true;
+		const titles = set.content.flatMap((tune) => tune.abc.match(/^T:.*/gm) ?? []);
+		const text = normalise(
+			[set.name, ...set.tags, ...titles.map((title) => title.slice(2))].join('\n')
+		);
+		return searchTerms.every((term) => text.includes(term));
+	}
 </script>
 
 <FilterSets {folder} {filtersTitle}>
 	{#snippet children({ visibleSections })}
+		{#if showSearch}
+			<input
+				bind:value={search}
+				type="search"
+				aria-label="Search sets and tunes"
+				placeholder="Search sets and tunes"
+			/>
+		{/if}
 		{@render myChildren?.()}
 
 		{#snippet setsFrom(section: Section)}
 			{#each section.content as set}
-				{#if isSetVisible(set)}
+				{#if isShown(set)}
 					<SetPreview
 						{set}
 						{tuneFont}
@@ -76,9 +109,14 @@
 			</div>
 		{:else}
 			{#each visibleSections as section}
-				<h2>{section.name}</h2>
-				<div class="set-list">{@render setsFrom(section)}</div>
+				{#if !searchTerms.length || section.content.some(isShown)}
+					<h2>{section.name}</h2>
+					<div class="set-list">{@render setsFrom(section)}</div>
+				{/if}
 			{/each}
+		{/if}
+		{#if searchTerms.length && !visibleSections.some((section) => section.content.some(isShown))}
+			<p>No sets match your search</p>
 		{/if}
 	{/snippet}
 </FilterSets>
@@ -90,5 +128,16 @@
 		gap: 1.5rem;
 		justify-content: center;
 		margin: 1rem 0 2rem;
+	}
+	input {
+		display: block;
+		margin: 1rem auto;
+		width: 20rem;
+		max-width: 90vw;
+		box-sizing: border-box;
+		font-size: 1rem;
+	}
+	p {
+		text-align: center;
 	}
 </style>

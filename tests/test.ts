@@ -50,6 +50,37 @@ test('index page can be filtered to show only core tunes', async ({ page }) => {
 	await expect(jig).toBeVisible();
 });
 
+test('index page can be searched by set name, tag and tune title', async ({ page }) => {
+	await page.goto('/');
+	const reelSet = page.getByRole('heading', { name: 'Reels 1 — Some reels' });
+	const jigSet = page.getByRole('heading', { name: 'Jigs 1 — Severn Stars' });
+	const search = page.getByRole('searchbox', { name: 'Search sets and tunes' });
+	await expect(reelSet).toBeVisible();
+	await expect(jigSet).toBeVisible();
+
+	// Part of a tune title, in a different case and with different punctuation
+	await search.fill('old-MORPETH');
+	await expect(reelSet).toBeVisible();
+	await expect(jigSet).not.toBeVisible();
+
+	// The set's type and number, with the words not next to each other
+	await search.fill('1 jigs');
+	await expect(jigSet).toBeVisible();
+	await expect(reelSet).not.toBeVisible();
+
+	await search.fill('ranty');
+	await expect(reelSet).toBeVisible();
+	await expect(jigSet).not.toBeVisible();
+
+	await search.fill('no such tune');
+	await expect(page.getByText('No sets match your search')).toBeVisible();
+	await expect(jigSet).not.toBeVisible();
+
+	await search.fill('');
+	await expect(reelSet).toBeVisible();
+	await expect(jigSet).toBeVisible();
+});
+
 test('index page remembers filters', async ({ page }) => {
 	await page.goto('/');
 
