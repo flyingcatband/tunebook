@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Incipit from '$lib/Incipit.svelte';
-	import type { Set } from '$lib/types/index.js';
+	import Incipit from '#lib/Incipit.svelte';
+	import type { Set } from '#lib/types/index.js';
 
 	interface Props {
 		/** The path to where your sets pages will be */

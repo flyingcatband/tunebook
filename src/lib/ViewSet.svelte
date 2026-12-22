@@ -541,16 +541,16 @@
 			{#if !$autozoomEnabled}
 				<button onclick={fitToPage}>Fit to page</button>
 			{/if}
-			<button onclick={() => ($notesBeside = !$notesBeside)}
-				>Notes {$notesBeside ? 'below' : 'beside'}</button
-			>
-			<button onclick={() => ($notesHidden = !$notesHidden)}
-				>{$notesHidden ? 'Show' : 'Hide'} notes</button
-			>
+			<button onclick={() => ($notesBeside = !$notesBeside)}>
+				Notes {$notesBeside ? 'below' : 'beside'}
+			</button>
+			<button onclick={() => ($notesHidden = !$notesHidden)}>
+				{$notesHidden ? 'Show' : 'Hide'} notes
+			</button>
 		{/if}
-		<button onclick={() => (controlsVisible = !controlsVisible)}
-			>{controlsVisible ? 'Hide' : 'Show'} controls</button
-		>
+		<button onclick={() => (controlsVisible = !controlsVisible)}>
+			{controlsVisible ? 'Hide' : 'Show'} controls
+		</button>
 	</div>
 	{#if currentPage > 0 && pages.length > 1}
 		<button onclick={previousPage} class="page back" aria-label="Previous page">
@@ -600,9 +600,9 @@
 								Copy ABC
 							</button>
 						{/if}
-						<button onclick={() => toggleHidden(tune)}
-							>{thisTuneHidden ? 'Show' : 'Hide'} tune</button
-						>
+						<button onclick={() => toggleHidden(tune)}>
+							{thisTuneHidden ? 'Show' : 'Hide'} tune
+						</button>
 					</div>
 				{/if}
 			</div>

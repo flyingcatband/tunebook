@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Folder, Section } from '$lib/types/index.js';
+	import type { Folder, Section } from '#lib/types/index.js';
 	import { keyedLocalStorage } from './keyedLocalStorage';
 
 	interface Props {

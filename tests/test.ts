@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { describe } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 // To keep the console clean, throw an error to fail the test immediately if a console message occurs.
 test.beforeEach(({ page }) => {
@@ -610,6 +610,10 @@ describe('properties', () => {
 	const TEST_TIMEOUT_MILLIS = 15_000;
 	// Set the playwright test timeout larger than the fast-check timeout
 	test.setTimeout(TEST_TIMEOUT_MILLIS * 3);
+	const timeLimits = [
+		fc.interruptAfterTimeLimit(TEST_TIMEOUT_MILLIS),
+		fc.timeout(TEST_TIMEOUT_MILLIS)
+	];
 	const propPageWidth = fc.noShrink(fc.integer({ min: 360, max: 2000 }));
 	const propPageHeight = fc.noShrink(fc.integer({ min: 800, max: 2000 }));
 	const propZoomClicks = fc.noShrink(fc.integer({ min: 1, max: 10 }));
@@ -628,8 +632,7 @@ describe('properties', () => {
 					[1992, 809],
 					[2000, 809]
 				],
-				timeout: TEST_TIMEOUT_MILLIS,
-				interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS
+				plugins: timeLimits
 			}
 		);
 	});
@@ -668,8 +671,7 @@ describe('properties', () => {
 		await page.goto('/Jigs-2-Lots-of-jigs');
 		await fc.assert(zoomThenFitToPage(page, 'in'), {
 			examples: [[1993, 805]],
-			timeout: TEST_TIMEOUT_MILLIS,
-			interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS
+			plugins: timeLimits
 		});
 	});
 
@@ -677,8 +679,7 @@ describe('properties', () => {
 		await page.goto('/Jigs-2-Lots-of-jigs');
 		await fc.assert(zoomThenFitToPage(page, 'out'), {
 			examples: [[1993, 802]],
-			timeout: TEST_TIMEOUT_MILLIS,
-			interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS
+			plugins: timeLimits
 		});
 	});
 
@@ -710,8 +711,7 @@ describe('properties', () => {
 				}
 			}),
 			{
-				timeout: TEST_TIMEOUT_MILLIS,
-				interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS,
+				plugins: timeLimits,
 				examples: [
 					[859, 316],
 					[363, 971],
@@ -754,8 +754,7 @@ describe('properties', () => {
 				}
 			}),
 			{
-				timeout: TEST_TIMEOUT_MILLIS,
-				interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS,
+				plugins: timeLimits,
 				examples: [
 					[363, 971],
 					[368, 1994]
@@ -811,8 +810,7 @@ describe('properties', () => {
 			),
 
 			{
-				timeout: TEST_TIMEOUT_MILLIS,
-				interruptAfterTimeLimit: TEST_TIMEOUT_MILLIS
+				plugins: timeLimits
 			}
 		);
 	});
