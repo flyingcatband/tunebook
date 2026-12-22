@@ -33,7 +33,13 @@
 <GlobalTranspositionButtons showClefSwitcher showNavSwitcher />
 
 <div class="filterable-sets-grid">
-	<FilterableSetsGrid folder={data.folder} tuneFont="sans-serif" {isSetVisible} hideSectionNames>
+	<FilterableSetsGrid
+		folder={data.folder}
+		tuneFont="sans-serif"
+		{isSetVisible}
+		hideSectionNames
+		showSearch
+	>
 		{#if $coreTunesOnly}
 			<button onclick={() => ($coreTunesOnly = false)}>Show all tunes</button>
 		{:else}
