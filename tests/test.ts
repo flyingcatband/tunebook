@@ -749,6 +749,10 @@ describe('properties', () => {
 					await page.getByRole('button', { name: 'Hide controls' }).click();
 					await expect(page.getByText('The Kesh', { exact: true })).not.toBeInViewport();
 					await expect(await page.evaluate(tuneWidth)).toBeGreaterThan(originalWidth);
+					// Reset the zoom so it doesn't carry over to the next viewport size
+					await page.getByRole('button', { name: 'Show controls' }).click();
+					await page.getByRole('button', { name: 'Fit to page' }).click();
+					await page.getByRole('button', { name: 'Hide controls' }).click();
 				} else {
 					await page.getByRole('button', { name: 'Hide controls' }).click();
 				}
