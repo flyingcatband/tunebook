@@ -1,0 +1,17 @@
+---
+import { ViewSet } from '@flyingcatband/tunebook';
+
+const set = {
+	name: 'A set',
+	slug: 'a-set',
+	notes: [],
+	tags: [],
+	content: [{ slug: 'a-tune', abc: 'X:1\nT:A tune\nM:4/4\nL:1/8\nK:G\nGABc d4|\n' }]
+};
+---
+
+<html lang="en">
+	<body>
+		<ViewSet client:load set={set} nextSetHref="/next"><p>Notes</p></ViewSet>
+	</body>
+</html>

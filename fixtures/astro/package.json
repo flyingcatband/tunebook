@@ -1,0 +1,15 @@
+{
+	"name": "tunebook-astro-fixture",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "astro build"
+	},
+	"dependencies": {
+		"@astrojs/svelte": "9.1.7",
+		"@flyingcatband/tunebook": "file:../..",
+		"astro": "7.5.3",
+		"svelte": "5.63.0",
+		"typescript": "5.9.3"
+	}
+}
